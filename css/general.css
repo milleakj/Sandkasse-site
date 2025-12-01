@@ -15,6 +15,92 @@ body {
   padding-right: 30px;
 }
 
+.menu-bar img {
+  height: 100%;
+  width: 6em;
+}
+
+.hero-section img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* BURGER */
+.menu {
+  font-family: "Aboreto", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  color: black;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+.burger {
+  width: 30px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger .line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 5px;
+  transition: 0.2s linear;
+}
+
+.burger {
+  display: none;
+  list-style: none;
+}
+
+.menu {
+  display: none;
+}
+.burger {
+  display: block;
+  background-color: transparent;
+  border: 0;
+}
+.burger.active .line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+  transition: 0.2s linear;
+}
+
+.burger.active .line:nth-child(2) {
+  opacity: 0;
+  transition: 0.15s linear;
+}
+
+.burger.active .line:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+  transition: 0.2s linear;
+}
+
+nav.active .menu {
+  display: block;
+  background-color: #ffffff;
+  position: absolute;
+  top: 94px;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+nav.active .menu li {
+  margin: 10px 20px;
+}
+
+nav.active .menu a {
+  font-size: 24px;
+}
+/* BURGER */
+
 .overskrift h1 {
   text-align: center;
   font-family: "Aboreto", system-ui;
@@ -28,10 +114,29 @@ body {
   border: dotted 2px black;
 }
 
+.image-block {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+}
+
 .img1 {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 85%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+}
+
+.overlay-text h3 {
+  font-size: 35px;
 }
 
 p {
@@ -41,4 +146,71 @@ p {
 .underoverskrift-2 {
   background-color: #f2cdca;
   padding: 8px;
+}
+
+.grid_1-1 {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px;
+}
+
+.grid_1-1 img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1200px) {
+  .hero-section {
+    grid-column: 1 / -1;
+  }
+
+  .hero-section img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .desktop_grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    padding: 40px;
+    align-items: center;
+  }
+
+  .img1 {
+    grid-column: 1/2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .overskrift {
+    grid-column: 2;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .underoverskrift {
+    grid-column: 2;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .tekst-afsnit {
+    grid-column: 2;
+    align-items: center;
+  }
+
+  .grid_1-1 img {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 80%;
+    height: auto;
+    margin-top: 30px;
+    margin-left: 10%;
+  }
 }
